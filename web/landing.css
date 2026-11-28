@@ -150,28 +150,3 @@ h2 { font-size: clamp(2.3rem, 6vw, 5.4rem); line-height: .92; }
   .slot img, .slot:hover img { animation: none; transform: none; transition: none; }
   .pill { transition: none; }
 }
-
-/* The forty-second hero recording: a real session, muted and looping. */
-.hero-video {
-  margin: 3rem auto 0;
-  max-width: 1280px;
-  width: 100%;
-}
-.hero-video video {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  display: block;
-}
-.hero-video figcaption {
-  margin-top: 0.6rem;
-  font-size: 0.95rem;
-  color: var(--muted);
-  text-align: center;
-}
-
-/* People who ask for less motion get a still page: no autoplaying video. */
-@media (prefers-reduced-motion: reduce) {
-  .hero-video video { display: none; }
-}
