@@ -40,7 +40,10 @@ pub(super) fn route(ctx: &Ctx, method: &str, path: &str, _query: &str) -> Option
         },
         ("GET", p) if p.starts_with("/js/") => {
             let name = &p["/js/".len()..];
-            let safe = name.ends_with(".js") && !name.contains('/') && !name.contains("..");
+            // flat files plus the compiled legacy/ directory from the TS build
+            let safe = name.ends_with(".js")
+                && !name.contains("..")
+                && name.split('/').all(|part| !part.is_empty() && part.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-'));
             if safe {
                 ("text/javascript; charset=utf-8", file_bytes(&ctx.web_root, &format!("js/{name}"))?)
             } else {
