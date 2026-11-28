@@ -180,7 +180,7 @@ def landing(t):
       <div class="slot slot-hero">{img("wave", t["wave_alt"], eager=True)}</div>
     </div>
     <figure class="hero-video">
-      <video src="/landing/video/hero.mp4" type="video/mp4" autoplay muted loop playsinline width="1280" height="631" aria-label="A short recording: four devices are placed on the canvas, cabled together, a router is configured, and a packet flies from the PC to the server while capture rows appear."></video>
+      <video src="/landing/hero.mp4" type="video/mp4" autoplay muted loop playsinline width="1280" height="631" aria-label="A short recording: four devices are placed on the canvas, cabled together, a router is configured, and a packet flies from the PC to the server while capture rows appear."></video>
       <figcaption>{esc(t["hero_video_caption"])}</figcaption>
     </figure>
   </section>
